@@ -1096,6 +1096,8 @@
                     </div>
                 </div>
 
+                <p class="text-[11px] text-slate-400 leading-relaxed">Salvar aqui vale só neste aparelho. Para valer para todos os convidados, edite o arquivo <strong class="text-[#f5e2a6]">config.json</strong> no GitHub.</p>
+
                 <div class="flex items-center justify-between gap-2 pt-2 border-t border-white/10">
                     <button type="button" onclick="App.resetSettings()" class="text-slate-400 hover:text-rose-400 px-2 py-2 bg-transparent border-0 cursor-pointer">
                         Restaurar padrão
@@ -1211,28 +1213,49 @@
                 };
             }
 
+            function applyConfig(parsed) {
+                if (!parsed || typeof parsed !== "object") return;
+                if (/^\d{4}$/.test(String(parsed.adminPin || ""))) config.adminPin = String(parsed.adminPin);
+                if (Number(parsed.unitPrice) > 0) config.unitPrice = Number(parsed.unitPrice);
+                if (parsed.deadlineFull) config.deadlineFull = String(parsed.deadlineFull);
+                if (parsed.whatsapp) config.whatsapp = String(parsed.whatsapp);
+                if (parsed.pixKey) config.pixKey = String(parsed.pixKey);
+                if (parsed.pixReceiver) config.pixReceiver = String(parsed.pixReceiver);
+                if (parsed.pixCity) config.pixCity = String(parsed.pixCity);
+                if (parsed.address) config.address = String(parsed.address);
+                if (parsed.mapsUrl) config.mapsUrl = String(parsed.mapsUrl);
+                if (parsed.avatarUrl) config.avatarUrl = String(parsed.avatarUrl);
+                if (parsed.mpLinks) {
+                    for (var i = 1; i <= 6; i++) {
+                        if (parsed.mpLinks[i]) config.mpLinks[i] = String(parsed.mpLinks[i]).trim();
+                    }
+                }
+            }
+
             function loadStorage() {
                 try {
                     var raw = window.localStorage.getItem(STORAGE_KEY);
                     if (!raw) return;
-                    var parsed = JSON.parse(raw);
-                    if (/^\d{4}$/.test(String(parsed.adminPin || ""))) config.adminPin = String(parsed.adminPin);
-                    if (Number(parsed.unitPrice) > 0) config.unitPrice = Number(parsed.unitPrice);
-                    if (parsed.deadlineFull) config.deadlineFull = String(parsed.deadlineFull);
-                    if (parsed.whatsapp) config.whatsapp = String(parsed.whatsapp);
-                    if (parsed.pixKey) config.pixKey = String(parsed.pixKey);
-                    if (parsed.pixReceiver) config.pixReceiver = String(parsed.pixReceiver);
-                    if (parsed.pixCity) config.pixCity = String(parsed.pixCity);
-                    if (parsed.address) config.address = String(parsed.address);
-                    if (parsed.mapsUrl) config.mapsUrl = String(parsed.mapsUrl);
-                    if (parsed.mpLinks) {
-                        for (var i = 1; i <= 6; i++) {
-                            if (parsed.mpLinks[i]) config.mpLinks[i] = String(parsed.mpLinks[i]).trim();
-                        }
-                    }
+                    applyConfig(JSON.parse(raw));
                 } catch (e) {
                     // Storage bloqueado pelo navegador/webview
                 }
+            }
+
+            // Configuração compartilhada: o site lê config.json no mesmo
+            // repositório (GitHub Pages) e ele vence o padrão e o que foi
+            // salvo só neste aparelho. Sem o arquivo, valem os padrões.
+            function loadRemoteConfig() {
+                try {
+                    fetch("config.json", { cache: "no-store" })
+                        .then(function (r) { return r.ok ? r.json() : null; })
+                        .then(function (data) {
+                            if (!data) return;
+                            applyConfig(data);
+                            syncUI();
+                        })
+                        .catch(function () {});
+                } catch (e) {}
             }
 
             function saveStorage() {
@@ -1934,6 +1957,7 @@
             function init() {
                 loadStorage();
                 syncUI();
+                loadRemoteConfig();
                 startCountdown();
                 initFireworks("canvas-hero");
                 initFireworks("canvas-closing");
