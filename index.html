@@ -1,0 +1,1977 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Convite Digital • Réveillon em Casa 2027</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Fontes Google -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================================
+           1. TOKENS DE DESIGN & BASE MOBILE-FIRST
+        ========================================================== */
+        :root {
+            --bg-canvas: #080d1a;
+            --bg-card: #111b33;
+            --bg-card-open: #162342;
+            --bg-input: #091022;
+            --border-card: #243663;
+            --gold-primary: #d8b55b;
+            --gold-bright: #e8c973;
+            --gold-soft: #f5e2a6;
+            --gold-ink: #121622;
+            --amber-bg: rgba(68, 47, 15, 0.78);
+            --amber-border: rgba(232, 201, 115, 0.45);
+            --font-serif: 'Playfair Display', Georgia, serif;
+            --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background-color: var(--bg-canvas);
+            color: #f8fafc;
+            font-family: var(--font-sans);
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .font-editorial {
+            font-family: var(--font-serif);
+        }
+
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* =========================================================
+           2. CAMADAS & PROTEÇÃO DE CLIQUES (Z-INDEX EXPLÍCITO)
+        ========================================================== */
+        .top-bar {
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            background: rgba(8, 13, 26, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .app-shell {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 480px;
+            margin: 0 auto;
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+
+        .decorative-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* =========================================================
+           3. BOTÕES & AVATAR DO TOPO
+        ========================================================== */
+        .circle-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.09);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background-color 0.18s ease, transform 0.12s ease;
+        }
+
+        .circle-btn:hover {
+            background: rgba(255, 255, 255, 0.17);
+        }
+
+        .circle-btn:active {
+            transform: scale(0.95);
+        }
+
+        .avatar-btn {
+            width: 56px;
+            height: 56px;
+            border-radius: 9999px;
+            padding: 2px;
+            border: none;
+            background: linear-gradient(135deg, var(--gold-bright), var(--gold-primary));
+            box-shadow: 0 0 22px rgba(216, 181, 91, 0.35);
+            cursor: pointer;
+            transition: transform 0.12s ease;
+        }
+
+        .avatar-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* =========================================================
+           4. HERO CARD
+        ========================================================== */
+        .hero-card {
+            position: relative;
+            border-radius: 1.15rem;
+            overflow: hidden;
+            border: 1px solid rgba(216, 181, 91, 0.5);
+            background:
+                radial-gradient(ellipse at 22% 24%, rgba(232, 201, 115, 0.22) 0%, rgba(216, 181, 91, 0.05) 38%, transparent 65%),
+                radial-gradient(ellipse at 82% 20%, rgba(59, 130, 246, 0.14) 0%, transparent 52%),
+                linear-gradient(180deg, #162342 0%, #0e1833 58%, #080d1a 100%);
+            box-shadow: 0 24px 50px -14px rgba(0, 0, 0, 0.85);
+        }
+
+        .hero-frame-outer {
+            position: relative;
+            z-index: 2;
+            margin: 0.85rem;
+            border: 1px solid rgba(216, 181, 91, 0.52);
+            border-radius: 0.95rem;
+            padding: 3px;
+        }
+
+        .hero-frame-inner {
+            border: 1px solid rgba(216, 181, 91, 0.25);
+            border-radius: 0.75rem;
+            padding: 1.85rem 1.15rem 2rem;
+            text-align: center;
+        }
+
+        /* =========================================================
+           5. ACORDEÕES (DISPLAY EXPLICITAMENTE CONTROLADO)
+        ========================================================== */
+        .accordion-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-card);
+            border-radius: 1.1rem;
+            overflow: hidden;
+            transition: border-color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .accordion-card.is-open {
+            background-color: var(--bg-card-open);
+            border-color: rgba(216, 181, 91, 0.65);
+            box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.75);
+        }
+
+        .accordion-trigger {
+            width: 100%;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.875rem;
+            text-align: left;
+            background: transparent;
+            border: 0;
+            color: inherit;
+            cursor: pointer;
+        }
+
+        .accordion-trigger:hover {
+            background-color: rgba(255, 255, 255, 0.03);
+        }
+
+        .accordion-body {
+            display: none;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .accordion-card.is-open .accordion-body {
+            display: block;
+            animation: panelFadeIn 0.22s ease-out;
+        }
+
+        .accordion-chevron {
+            display: inline-block;
+            transition: transform 0.22s ease;
+        }
+
+        .accordion-card.is-open .accordion-chevron {
+            transform: rotate(180deg);
+        }
+
+        @keyframes panelFadeIn {
+            from { opacity: 0; transform: translateY(-4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* =========================================================
+           6. BOTÕES DOURADOS, COMBO BOX & MÉTODOS DE PAGAMENTO
+        ========================================================== */
+        .btn-gold {
+            background: linear-gradient(180deg, var(--gold-bright) 0%, var(--gold-primary) 100%);
+            color: var(--gold-ink);
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 8px 22px rgba(216, 181, 91, 0.28);
+            transition: filter 0.18s ease, transform 0.12s ease;
+        }
+
+        .btn-gold:hover {
+            filter: brightness(1.06);
+        }
+
+        .btn-gold:active {
+            transform: scale(0.98);
+        }
+
+        .select-gold {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 100%;
+            background-color: var(--bg-input);
+            border: 1.5px solid rgba(216, 181, 91, 0.6);
+            color: #ffffff;
+            border-radius: 0.85rem;
+            padding: 0.9rem 2.75rem 0.9rem 1rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        .select-gold:focus {
+            outline: none;
+            border-color: var(--gold-bright);
+            box-shadow: 0 0 0 3px rgba(232, 201, 115, 0.22);
+        }
+
+        .method-card {
+            width: 100%;
+            padding: 0.95rem 1rem;
+            border-radius: 0.85rem;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            background-color: rgba(9, 16, 34, 0.85);
+            text-align: left;
+            color: #ffffff;
+            cursor: pointer;
+            transition: border-color 0.18s ease, background-color 0.18s ease;
+        }
+
+        .method-card:hover {
+            border-color: rgba(216, 181, 91, 0.55);
+        }
+
+        .method-card.is-selected {
+            border-color: var(--gold-bright);
+            background-color: rgba(216, 181, 91, 0.15);
+            box-shadow: 0 0 0 1px rgba(232, 201, 115, 0.35);
+        }
+
+        .field-control {
+            width: 100%;
+            background-color: var(--bg-input);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            color: #ffffff;
+            border-radius: 0.75rem;
+            padding: 0.75rem 0.9rem;
+            font-size: 0.875rem;
+            font-family: inherit;
+        }
+
+        .field-control:focus {
+            outline: none;
+            border-color: var(--gold-bright);
+            box-shadow: 0 0 0 3px rgba(232, 201, 115, 0.2);
+        }
+
+        .closing-banner {
+            position: relative;
+            border-radius: 1.1rem;
+            overflow: hidden;
+            border: 1px solid rgba(216, 181, 91, 0.45);
+            height: 10.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background:
+                radial-gradient(circle at 24% 34%, rgba(245, 226, 166, 0.26) 0%, rgba(216, 181, 91, 0.06) 36%, transparent 62%),
+                radial-gradient(circle at 76% 28%, rgba(232, 201, 115, 0.20) 0%, transparent 56%),
+                linear-gradient(180deg, #162342 0%, #0d1734 70%, #080d1a 100%);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =========================================================
+         BARRA SUPERIOR FIXA
+    ========================================================== -->
+    <header class="top-bar">
+        <div class="app-shell h-16 flex items-center justify-between">
+            <!-- Botão Menu Rápido (=) -->
+            <button type="button" id="btn-top-menu" onclick="App.openDrawer()" aria-label="Abrir menu rápido" title="Menu rápido" class="circle-btn shrink-0">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                    <line x1="5" y1="9" x2="19" y2="9"></line>
+                    <line x1="5" y1="15" x2="19" y2="15"></line>
+                </svg>
+            </button>
+
+            <!-- Avatar Central (56px, borda dourada) -->
+            <button type="button" id="btn-top-avatar" onclick="App.scrollToTop()" aria-label="Voltar ao topo" title="Voltar ao topo" class="avatar-btn shrink-0">
+                <div class="w-full h-full rounded-full bg-[#111b33] overflow-hidden flex items-center justify-center">
+                    <img id="ui-avatar-img"
+                         src="watermarked_img_153762303891192439.jpg"
+                         alt="Dachshund arlequim"
+                         class="w-full h-full object-cover"
+                         style="object-position: center 20%;">
+                </div>
+            </button>
+
+            <!-- Botão Configurações (•••) -->
+            <button type="button" id="btn-top-settings" onclick="App.openSettingsModal()" aria-label="Configurações do anfitrião" title="Configurações" class="circle-btn shrink-0">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <circle cx="6" cy="12" r="1.9"></circle>
+                    <circle cx="12" cy="12" r="1.9"></circle>
+                    <circle cx="18" cy="12" r="1.9"></circle>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- =========================================================
+         GAVETA LATERAL / MENU RÁPIDO (=)
+    ========================================================== -->
+    <div id="quick-drawer" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-label="Navegação rápida">
+        <div onclick="App.closeDrawer()" class="fixed inset-0 bg-black/75"></div>
+        <div class="relative z-10 app-shell pt-16">
+            <div class="rounded-2xl bg-[#162342] border border-[#243663] p-4 shadow-2xl space-y-2.5">
+                <div class="flex items-center justify-between pb-2 border-b border-white/10">
+                    <span class="text-xs font-bold uppercase tracking-wider text-[#e8c973]">Seções do convite</span>
+                    <button type="button" onclick="App.closeDrawer()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold text-white cursor-pointer">
+                        Fechar ✕
+                    </button>
+                </div>
+
+                <nav class="grid grid-cols-1 gap-1.5 text-sm">
+                    <button type="button" onclick="App.jumpToSection('sec-quando')" class="w-full flex items-center gap-3 p-3 rounded-xl hover:bg-white/10 text-left text-white cursor-pointer">
+                        <span>📅</span> <span>Quando e onde</span>
+                    </button>
+                    <button type="button" onclick="App.jumpToSection('sec-noite')" class="w-full flex items-center gap-3 p-3 rounded-xl hover:bg-white/10 text-left text-white cursor-pointer">
+                        <span>🥂</span> <span>A noite da virada</span>
+                    </button>
+                    <button type="button" onclick="App.jumpToSection('sec-cardapio')" class="w-full flex items-center gap-3 p-3 rounded-xl hover:bg-white/10 text-left text-white cursor-pointer">
+                        <span>🍽️</span> <span>Cardápio</span>
+                    </button>
+                    <button type="button" onclick="App.jumpToSection('sec-bebidas')" class="w-full flex items-center gap-3 p-3 rounded-xl hover:bg-white/10 text-left text-white cursor-pointer">
+                        <span>🥤</span> <span>Bebidas</span>
+                    </button>
+                    <button type="button" onclick="App.jumpToSection('sec-rateio')" class="w-full flex items-center gap-3 p-3 rounded-xl bg-[#d8b55b]/20 text-[#f5e2a6] font-semibold text-left cursor-pointer">
+                        <span>💰</span> <span>Rateio e pagamento</span>
+                    </button>
+                    <button type="button" onclick="App.jumpToSection('sec-rsvp')" class="w-full flex items-center gap-3 p-3 rounded-xl hover:bg-white/10 text-left text-white cursor-pointer">
+                        <span>✓</span> <span>Confirmar presença</span>
+                    </button>
+                </nav>
+
+                <div class="pt-2 border-t border-white/10 flex gap-2">
+                    <button type="button" onclick="App.openSettingsModal()" class="flex-1 py-3 px-3 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold text-white cursor-pointer">
+                        🔒 Área do anfitrião
+                    </button>
+                    <button type="button" onclick="App.shareInvite()" class="py-3 px-4 rounded-xl btn-gold text-xs">
+                        Compartilhar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         CONTEÚDO PRINCIPAL
+    ========================================================== -->
+    <main class="app-shell pt-3.5 pb-16 space-y-4">
+
+        <!-- HERO CARD -->
+        <section class="hero-card" aria-label="Convite Réveillon em casa 2026 para 2027">
+            <canvas id="canvas-hero" class="decorative-canvas" aria-hidden="true"></canvas>
+
+            <div class="hero-frame-outer">
+                <div class="hero-frame-inner">
+                    <div class="flex items-center justify-center gap-3 text-[#e8c973] text-sm mb-3.5 select-none" aria-hidden="true">
+                        <span>✦</span>
+                        <span>✦</span>
+                        <span>✦</span>
+                    </div>
+
+                    <h1 class="font-editorial leading-[1.06] tracking-tight m-0">
+                        <span class="block text-[42px] sm:text-[48px] font-bold text-white">Réveillon</span>
+                        <span class="block text-[40px] sm:text-[46px] italic font-medium text-[#e8c973] -mt-1">em casa</span>
+                    </h1>
+
+                    <div class="mt-3 mb-5 flex items-center justify-center gap-3 font-editorial text-lg sm:text-xl tracking-[0.22em] text-[#f5e2a6] font-semibold tabular-nums">
+                        <span>2026</span>
+                        <span class="text-sm opacity-80">→</span>
+                        <span>2027</span>
+                    </div>
+
+                    <p class="text-[14.5px] sm:text-[15px] leading-relaxed text-slate-200 max-w-[335px] mx-auto">
+                        Você é nosso convidado para virar o ano com a gente: churrasco na brasa, brinde à meia-noite e festa até o primeiro dia do ano.
+                    </p>
+
+                    <div class="mt-6 space-y-2 text-[13.5px] sm:text-sm font-medium text-slate-100 tabular-nums">
+                        <div class="flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
+                            <span>📅 Quinta, 31/12/2026</span>
+                            <span class="text-[#d8b55b]">·</span>
+                            <span>🕒 A partir das 22h</span>
+                        </div>
+                        <div class="text-slate-200">
+                            🥂 Até sexta, 01/01/2027
+                        </div>
+                    </div>
+
+                    <!-- Botão Pílula Dourado -->
+                    <div class="mt-6">
+                        <button type="button" onclick="App.jumpToSection('sec-rateio')"
+                                class="btn-gold w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full text-[13.5px] sm:text-sm">
+                            <span>⏰</span>
+                            <span>Confirme e pague até sábado, <span data-bind="deadline-short">26/12</span></span>
+                        </button>
+                    </div>
+
+                    <!-- Contagem Regressiva -->
+                    <div class="mt-8 pt-1">
+                        <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#f5e2a6] mb-3.5 leading-relaxed">
+                            CONTAGEM REGRESSIVA PARA A<br>FESTA
+                        </p>
+                        <div class="grid grid-cols-4 gap-2 sm:gap-2.5 max-w-[340px] mx-auto tabular-nums">
+                            <div class="rounded-2xl bg-[#080d1a]/85 border border-[#d8b55b]/40 py-3 px-1.5 text-center">
+                                <span id="cd-days" class="block font-editorial text-2xl sm:text-[28px] font-bold text-white leading-none">24</span>
+                                <span class="block text-[9.5px] uppercase tracking-[0.14em] text-slate-300 mt-1.5">DIAS</span>
+                            </div>
+                            <div class="rounded-2xl bg-[#080d1a]/85 border border-[#d8b55b]/40 py-3 px-1.5 text-center">
+                                <span id="cd-hours" class="block font-editorial text-2xl sm:text-[28px] font-bold text-white leading-none">08</span>
+                                <span class="block text-[9.5px] uppercase tracking-[0.14em] text-slate-300 mt-1.5">HORAS</span>
+                            </div>
+                            <div class="rounded-2xl bg-[#080d1a]/85 border border-[#d8b55b]/40 py-3 px-1.5 text-center">
+                                <span id="cd-minutes" class="block font-editorial text-2xl sm:text-[28px] font-bold text-white leading-none">59</span>
+                                <span class="block text-[9.5px] uppercase tracking-[0.14em] text-slate-300 mt-1.5">MIN</span>
+                            </div>
+                            <div class="rounded-2xl bg-[#080d1a]/85 border border-[#d8b55b]/40 py-3 px-1.5 text-center">
+                                <span id="cd-seconds" class="block font-editorial text-2xl sm:text-[28px] font-bold text-white leading-none">02</span>
+                                <span class="block text-[9.5px] uppercase tracking-[0.14em] text-slate-300 mt-1.5">SEG</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             OS 6 SUBMENUS EXPANSÍVEIS (ACORDEÃO)
+        ========================================================== -->
+        <section class="space-y-3" aria-label="Informações e rateio da festa">
+
+            <!-- 1. QUANDO E ONDE -->
+            <article id="sec-quando" class="accordion-card">
+                <button type="button" onclick="App.toggleAccordion('sec-quando')" aria-expanded="false" class="accordion-trigger">
+                    <div class="w-12 h-12 rounded-xl bg-[#091022] border border-white/10 flex items-center justify-center text-2xl shrink-0">
+                        📅
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <h2 class="font-editorial text-[19px] font-bold text-white leading-snug">Quando e onde</h2>
+                        <p class="text-[13px] text-slate-300 truncate">Data, horário e endereço</p>
+                    </div>
+                    <div class="w-8 h-8 rounded-full border border-white/15 bg-[#091022] flex items-center justify-center text-[#e8c973] shrink-0">
+                        <span class="accordion-chevron text-[10px] leading-none">▼</span>
+                    </div>
+                </button>
+
+                <div class="accordion-body px-4 pb-5 pt-3 space-y-3.5 text-sm">
+                    <div class="p-3.5 rounded-xl bg-[#091022] border border-white/10 space-y-2.5">
+                        <div class="flex items-start gap-2.5">
+                            <span>🗓️</span>
+                            <div>
+                                <p class="font-semibold text-white">Início da festa</p>
+                                <p class="text-xs text-slate-300 tabular-nums">Quinta-feira, 31/12/2026 · A partir das 22h</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-2.5">
+                            <span>☀️</span>
+                            <div>
+                                <p class="font-semibold text-white">Encerramento</p>
+                                <p class="text-xs text-slate-300 tabular-nums">Sexta-feira, 01/01/2027 (com almoço do dia 1º)</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-2.5">
+                            <span>📍</span>
+                            <div>
+                                <p class="font-semibold text-white">Endereço</p>
+                                <p data-bind="address" class="text-xs text-[#f5e2a6] font-medium mt-0.5">Travessa Hilárion Quintana, 161 — SP</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <a id="ui-maps-link" href="https://www.google.com/maps/search/?api=1&query=Travessa+Hilarion+Quintana+161+Sao+Paulo"
+                           target="_blank" rel="noopener noreferrer"
+                           class="btn-gold py-3 px-3 rounded-xl text-xs text-center inline-flex items-center justify-center gap-1.5">
+                            <span>🗺️</span>
+                            <span>Abrir no Google Maps</span>
+                        </a>
+                        <button type="button" onclick="App.copyAddress()"
+                                class="py-3 px-3 rounded-xl bg-[#091022] hover:bg-black border border-white/15 text-white font-semibold text-xs text-center cursor-pointer">
+                            📋 Copiar endereço
+                        </button>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 2. A NOITE DA VIRADA -->
+            <article id="sec-noite" class="accordion-card">
+                <button type="button" onclick="App.toggleAccordion('sec-noite')" aria-expanded="false" class="accordion-trigger">
+                    <div class="w-12 h-12 rounded-xl bg-[#091022] border border-white/10 flex items-center justify-center text-2xl shrink-0">
+                        🥂
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <h2 class="font-editorial text-[19px] font-bold text-white leading-snug">A noite da virada</h2>
+                        <p class="text-[13px] text-slate-300">Chegada, virada e almoço do dia 1º</p>
+                    </div>
+                    <div class="w-8 h-8 rounded-full border border-white/15 bg-[#091022] flex items-center justify-center text-[#e8c973] shrink-0">
+                        <span class="accordion-chevron text-[10px] leading-none">▼</span>
+                    </div>
+                </button>
+
+                <div class="accordion-body px-4 pb-5 pt-3 space-y-2.5 text-sm">
+                    <div class="p-3 rounded-xl bg-[#091022] border border-white/10 flex gap-3">
+                        <span class="text-[#e8c973] font-editorial font-bold text-sm shrink-0 w-12 tabular-nums">22h00</span>
+                        <div>
+                            <p class="font-semibold text-white text-xs sm:text-sm">Chegada & Esquenta</p>
+                            <p class="text-xs text-slate-300 mt-0.5">Recepção dos convidados, música e entrada com petiscos na brasa.</p>
+                        </div>
+                    </div>
+                    <div class="p-3 rounded-xl bg-[#091022] border border-[#d8b55b]/45 flex gap-3">
+                        <span class="text-[#e8c973] font-editorial font-bold text-sm shrink-0 w-12 tabular-nums">00h00</span>
+                        <div>
+                            <p class="font-semibold text-[#f5e2a6] text-xs sm:text-sm">Contagem & Brinde 2027 🥂</p>
+                            <p class="text-xs text-slate-300 mt-0.5">Virada do ano todos juntos, abraços, fotos e celebração.</p>
+                        </div>
+                    </div>
+                    <div class="p-3 rounded-xl bg-[#091022] border border-white/10 flex gap-3">
+                        <span class="text-[#e8c973] font-editorial font-bold text-sm shrink-0 w-12 tabular-nums">01h00</span>
+                        <div>
+                            <p class="font-semibold text-white text-xs sm:text-sm">Churrasco & Festa na Madrugada</p>
+                            <p class="text-xs text-slate-300 mt-0.5">Churrasco completo saindo da brasa e confraternização.</p>
+                        </div>
+                    </div>
+                    <div class="p-3 rounded-xl bg-[#091022] border border-white/10 flex gap-3">
+                        <span class="text-[#e8c973] font-editorial font-bold text-sm shrink-0 w-12 tabular-nums">Dia 1º</span>
+                        <div>
+                            <p class="font-semibold text-white text-xs sm:text-sm">Almoço do Primeiro Dia do Ano (01/01)</p>
+                            <p class="text-xs text-slate-300 mt-0.5">Para quem ficar ou voltar no dia 01/01, continuamos a festa!</p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 3. CARDÁPIO -->
+            <article id="sec-cardapio" class="accordion-card">
+                <button type="button" onclick="App.toggleAccordion('sec-cardapio')" aria-expanded="false" class="accordion-trigger">
+                    <div class="w-12 h-12 rounded-xl bg-[#091022] border border-white/10 flex items-center justify-center text-2xl shrink-0">
+                        🍽️
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <h2 class="font-editorial text-[19px] font-bold text-white leading-snug">Cardápio</h2>
+                        <p class="text-[13px] text-slate-300">Churrasco, acompanhamentos e sobremesa</p>
+                    </div>
+                    <div class="w-8 h-8 rounded-full border border-white/15 bg-[#091022] flex items-center justify-center text-[#e8c973] shrink-0">
+                        <span class="accordion-chevron text-[10px] leading-none">▼</span>
+                    </div>
+                </button>
+
+                <div class="accordion-body px-4 pb-5 pt-3 space-y-2.5 text-sm">
+                    <div class="p-3.5 rounded-xl bg-[#091022] border border-white/10 space-y-1">
+                        <p class="font-semibold text-[#f5e2a6] text-xs sm:text-sm">🔥 Churrasco na Brasa</p>
+                        <p class="text-xs text-slate-300 leading-relaxed">Carnes nobres selecionadas, linguiça toscana, frango temperado e pão de alho.</p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-[#091022] border border-white/10 space-y-1">
+                        <p class="font-semibold text-[#f5e2a6] text-xs sm:text-sm">🥗 Acompanhamentos</p>
+                        <p class="text-xs text-slate-300 leading-relaxed">Arroz branco soltinho, farofa temperada, vinagrete fresquinho, maionese e salada.</p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-[#091022] border border-white/10 space-y-1">
+                        <p class="font-semibold text-[#f5e2a6] text-xs sm:text-sm">🍨 Sobremesa</p>
+                        <p class="text-xs text-slate-300 leading-relaxed">Sobremesa especial de Ano Novo para celebrar a chegada de 2027.</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 4. BEBIDAS -->
+            <article id="sec-bebidas" class="accordion-card">
+                <button type="button" onclick="App.toggleAccordion('sec-bebidas')" aria-expanded="false" class="accordion-trigger">
+                    <div class="w-12 h-12 rounded-xl bg-[#091022] border border-white/10 flex items-center justify-center text-2xl shrink-0">
+                        🥤
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <h2 class="font-editorial text-[19px] font-bold text-white leading-snug">Bebidas</h2>
+                        <p class="text-[13px] text-slate-300">Coca-Cola no rateio · cada um traz a sua</p>
+                    </div>
+                    <div class="w-8 h-8 rounded-full border border-white/15 bg-[#091022] flex items-center justify-center text-[#e8c973] shrink-0">
+                        <span class="accordion-chevron text-[10px] leading-none">▼</span>
+                    </div>
+                </button>
+
+                <div class="accordion-body px-4 pb-5 pt-3 space-y-2.5 text-sm">
+                    <div class="p-3.5 rounded-xl bg-[#091022] border border-white/10 space-y-1">
+                        <p class="font-semibold text-emerald-400 text-xs sm:text-sm">✅ Coca-Cola inclusa no rateio</p>
+                        <p class="text-xs text-slate-300 leading-relaxed">Coca-Cola (tradicional e Zero) e água gelada garantidas para todos os convidados.</p>
+                    </div>
+                    <div class="p-3.5 rounded-xl space-y-1" style="background: var(--amber-bg); border: 1px solid var(--amber-border);">
+                        <p class="font-semibold text-[#f5e2a6] text-xs sm:text-sm">🍻 Bebidas alcoólicas e outras</p>
+                        <p class="text-xs text-slate-200 leading-relaxed">Cada convidado traz a sua bebida alcoólica ou específica (cerveja, espumante, drinks, sucos). Teremos coolers e gelo à vontade!</p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 5. RATEIO E PAGAMENTO -->
+            <article id="sec-rateio" class="accordion-card">
+                <button type="button" onclick="App.toggleAccordion('sec-rateio')" aria-expanded="false" class="accordion-trigger">
+                    <div class="w-12 h-12 rounded-xl bg-[#091022] border border-white/10 flex items-center justify-center text-2xl shrink-0">
+                        💰
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <h2 class="font-editorial text-[19px] font-bold text-white leading-snug">Rateio e pagamento</h2>
+                        <p class="text-[13px] text-slate-300 tabular-nums">
+                            <span data-bind="unit-price">R$ 60,00</span> por pessoa · pague até <span data-bind="deadline-short">26/12</span>
+                        </p>
+                    </div>
+                    <div class="w-8 h-8 rounded-full border border-white/15 bg-[#091022] flex items-center justify-center text-[#e8c973] shrink-0">
+                        <span class="accordion-chevron text-[10px] leading-none">▼</span>
+                    </div>
+                </button>
+
+                <div class="accordion-body px-4 pb-5 pt-3 space-y-4">
+                    <p class="text-[13.5px] leading-relaxed text-slate-200">
+                        Dividimos os custos da comida e da Coca-Cola entre todos os convidados. É simples:
+                    </p>
+
+                    <!-- Aviso de Prazo -->
+                    <div class="p-3.5 rounded-xl text-[13px] leading-relaxed text-slate-100"
+                         style="background: var(--amber-bg); border: 1px solid var(--amber-border);">
+                        <span>⏰ </span>
+                        <strong class="text-white tabular-nums">Prazo de pagamento: até sábado, <span data-bind="deadline-full">26/12/2026</span>.</strong>
+                        Pague o rateio até essa data — no Pix à vista sem acréscimo ou parcelado no cartão pelo Mercado Pago (com acréscimo).
+                    </div>
+
+                    <!-- Card Resumo do Valor Unitário -->
+                    <div class="rounded-2xl overflow-hidden border border-[#243663] shadow-lg tabular-nums">
+                        <div class="bg-[#091022] p-4 flex items-start justify-between gap-3">
+                            <div class="space-y-1">
+                                <p class="font-semibold text-white text-[14.5px]">Rateio por pessoa adulta</p>
+                                <p class="text-xs text-slate-300 leading-relaxed max-w-[215px]">
+                                    Churrasco, acompanhamentos, estrutura da festa e Coca-Cola inclusa
+                                </p>
+                            </div>
+                            <span data-bind="unit-price" class="font-bold text-white text-[15px] shrink-0">R$ 60,00</span>
+                        </div>
+                        <div class="px-4 py-3.5 flex items-center justify-between gap-3 text-[#121622]"
+                             style="background: linear-gradient(180deg, var(--gold-bright), var(--gold-primary));">
+                            <div>
+                                <p class="font-bold text-[14px] leading-tight">Total por<br>pessoa adulta</p>
+                                <p class="text-[11.5px] text-[#121622]/80 mt-0.5 leading-tight">para pagar à vista<br>ou parcelado</p>
+                            </div>
+                            <span data-bind="unit-price" class="font-editorial font-extrabold text-[26px] tracking-tight shrink-0">R$ 60,00</span>
+                        </div>
+                    </div>
+
+                    <!-- PASSO 1: Combo box (<select>) de 1 a 6 pessoas adultas -->
+                    <div class="rounded-2xl bg-[#091022] border border-white/10 p-4 space-y-3.5">
+                        <div class="space-y-1">
+                            <h3 class="font-bold text-white text-[16px] leading-snug">
+                                🧮 1. Quantas pessoas vão pagar?
+                            </h3>
+                            <p class="text-xs sm:text-[13px] text-slate-300 leading-relaxed">
+                                Escolha no seletor abaixo a quantidade de pessoas adultas do seu grupo para calcular o total e liberar as formas de pagamento.
+                            </p>
+                        </div>
+
+                        <div class="relative">
+                            <label for="select-people-qty" class="sr-only">Quantidade de pessoas adultas</label>
+                            <select id="select-people-qty" onchange="App.onQuantityChange(this.value)" class="select-gold tabular-nums">
+                                <option value="">Selecione a quantidade de pessoas...</option>
+                            </select>
+                            <div class="pointer-events-none absolute inset-y-0 right-3.5 flex items-center text-[#e8c973]">
+                                <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+                                </svg>
+                            </div>
+                        </div>
+
+                        <div id="ui-group-summary" class="tabular-nums">
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                👆 Selecione acima de 1 a 6 pessoas adultas para ver o total do grupo.
+                            </p>
+                        </div>
+
+                        <p class="text-xs text-slate-400 leading-relaxed tabular-nums">
+                            Grupo com mais de 6 pessoas? Pague pelo Pix à vista (<span data-bind="unit-price">R$ 60,00</span> por pessoa) ou fale com o anfitrião.
+                        </p>
+                    </div>
+
+                    <!-- PASSO 2: Escolha entre Pix à vista e Cartão -->
+                    <div id="ui-step2-box" class="hidden rounded-2xl bg-[#091022] border border-white/10 p-4 space-y-3">
+                        <div class="space-y-1">
+                            <h3 class="font-bold text-white text-[16px] leading-snug">
+                                💳 2. Como quer pagar?
+                            </h3>
+                            <p class="text-xs sm:text-[13px] text-slate-300 leading-relaxed">
+                                Escolha uma opção para abrir os detalhes de pagamento:
+                            </p>
+                        </div>
+
+                        <button type="button" id="btn-choose-pix" onclick="App.choosePaymentMethod('pix')" class="method-card">
+                            <p class="font-bold text-[15px] text-white flex items-center gap-2">
+                                <span>💚</span>
+                                <span>Pix à vista</span>
+                            </p>
+                            <p class="text-xs text-slate-300 mt-0.5">
+                                Sem acréscimo · pagamento único
+                            </p>
+                        </button>
+
+                        <button type="button" id="btn-choose-card" onclick="App.choosePaymentMethod('card')" class="method-card">
+                            <p class="font-bold text-[15px] text-white flex items-center gap-2">
+                                <span>💳</span>
+                                <span>Cartão</span>
+                            </p>
+                            <p class="text-xs text-slate-300 mt-0.5">
+                                Pelo Mercado Pago · pode parcelar com juros por sua conta
+                            </p>
+                        </button>
+                    </div>
+
+                    <!-- PAINEL PIX À VISTA -->
+                    <div id="ui-pix-panel" class="hidden space-y-3.5">
+                        <div class="relative rounded-2xl bg-[#091022] border border-[#e8c973] p-4 pt-5 space-y-2">
+                            <span class="absolute -top-2.5 right-3 px-2.5 py-0.5 rounded-full bg-[#e8c973] text-[#121622] text-[10px] font-extrabold uppercase tracking-wider">
+                                SEM ACRÉSCIMO
+                            </span>
+                            <p class="font-bold text-white text-sm flex items-center gap-1.5">
+                                <span>💚</span> <span>Pix à vista</span>
+                            </p>
+                            <p id="ui-pix-total" class="font-editorial text-3xl font-extrabold text-white tabular-nums">R$ 60,00</p>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Pagamento único via Pix, <strong class="text-white">sem nenhum acréscimo</strong>. Escaneie o QR Code ou copie o código Pix Copia e Cola abaixo já com o valor do seu grupo.
+                            </p>
+                        </div>
+
+                        <div class="rounded-2xl bg-[#091022] border border-dashed border-white/20 p-4 space-y-3.5 text-center">
+                            <div class="text-left space-y-1">
+                                <h4 class="font-bold text-white text-base">Pague com QR Code ou Pix Copia e Cola</h4>
+                                <p class="text-xs text-slate-300">
+                                    Recebedor: <strong data-bind="pix-receiver" class="text-white">RICARDO B SAMPAIO</strong> · <span data-bind="pix-bank">SAO PAULO</span>
+                                </p>
+                            </div>
+
+                            <div class="bg-white p-3.5 rounded-2xl inline-block mx-auto shadow-md">
+                                <div id="pix-qr-box" class="w-[184px] h-[184px] flex items-center justify-center"></div>
+                            </div>
+
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Abra o app do seu banco em <strong class="text-white">Pix → Ler QR Code</strong> ou copie o código abaixo já com o valor preenchido:
+                            </p>
+
+                            <button type="button" id="btn-copy-pix-code" onclick="App.copyPixCode()" class="btn-gold w-full py-3.5 px-4 rounded-xl text-sm">
+                                📋 Copiar Pix Copia e Cola (<span id="ui-pix-btn-amount">R$ 60,00</span>)
+                            </button>
+
+                            <div class="p-3 rounded-xl bg-[#080d1a] border border-white/10 text-left space-y-1.5">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Chave Pix Aleatória (EVP)</span>
+                                    <button type="button" onclick="App.copyPixKeyOnly()"
+                                            class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[#f5e2a6] text-[11px] font-semibold cursor-pointer">
+                                        Copiar chave
+                                    </button>
+                                </div>
+                                <p id="ui-pix-raw-key" class="text-xs font-mono text-slate-200 break-all select-all">
+                                    97209ae8-bd73-4f4f-bef1-ac1d1235f2e4
+                                </p>
+                            </div>
+
+                            <button type="button" onclick="App.sendPixReceiptWhatsapp()"
+                                    class="w-full py-3 px-4 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs cursor-pointer">
+                                📲 Enviar comprovante no WhatsApp
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- PAINEL CARTÃO (MERCADO PAGO — BOTÃO ÚNICO) -->
+                    <div id="ui-card-panel" class="hidden rounded-2xl bg-[#091022] border border-white/15 p-4 space-y-3.5">
+                        <div class="space-y-1.5">
+                            <h4 class="font-bold text-white text-base flex items-center gap-2">
+                                <span>💳</span>
+                                <span>Pagar no cartão — Mercado Pago</span>
+                            </h4>
+                            <p class="text-xs sm:text-[13px] text-slate-300 leading-relaxed">
+                                Na tela do Mercado Pago, <strong class="text-white">você escolhe em quantas vezes quer parcelar</strong>, com os juros por sua conta.
+                            </p>
+                        </div>
+
+                        <div class="p-3.5 rounded-xl bg-[#080d1a] border border-white/10 text-xs sm:text-[13px] text-slate-200 leading-relaxed tabular-nums">
+                            Seu grupo: <strong id="ui-mp-group-label" class="text-white">1 pessoa adulta</strong> · Total do rateio: <strong id="ui-mp-group-total" class="text-white">R$ 60,00</strong> · No cartão, você pode parcelar em <strong class="text-white">até 18x com juros</strong> diretamente no checkout do Mercado Pago.
+                        </div>
+
+                        <div class="p-3.5 rounded-xl text-xs sm:text-[13px] text-slate-100 leading-relaxed"
+                             style="background: var(--amber-bg); border: 1px solid var(--amber-border);">
+                            ⚠️ <strong class="text-white">Acréscimo explícito:</strong> no cartão, os juros do parcelamento são <strong class="text-white">por conta de quem paga</strong>. O total final no checkout fica maior que o valor do rateio — o anfitrião recebe o valor líquido do rateio. O Pix à vista continua <strong class="text-white">sem acréscimo</strong>.
+                        </div>
+
+                        <button type="button" onclick="App.redirectToMercadoPago()"
+                                class="btn-gold w-full py-4 px-5 rounded-xl text-[15px] tabular-nums">
+                            <span id="ui-mp-btn-label">Pagar R$ 60,00 no cartão →</span>
+                        </button>
+
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            O número de parcelas e o valor de cada parcela, já com os juros, aparecem na tela do Mercado Pago antes de você confirmar.
+                        </p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- 6. CONFIRMAR PRESENÇA -->
+            <article id="sec-rsvp" class="accordion-card">
+                <button type="button" onclick="App.toggleAccordion('sec-rsvp')" aria-expanded="false" class="accordion-trigger">
+                    <div class="w-12 h-12 rounded-xl bg-[#091022] border border-white/10 flex items-center justify-center text-xl text-white font-bold shrink-0">
+                        ✓
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <h2 class="font-editorial text-[19px] font-bold text-white leading-snug">Confirmar presença</h2>
+                        <p class="text-[13px] text-slate-300">Confirme até <span data-bind="deadline-short">26/12</span> · por você e sua família</p>
+                    </div>
+                    <div class="w-8 h-8 rounded-full border border-white/15 bg-[#091022] flex items-center justify-center text-[#e8c973] shrink-0">
+                        <span class="accordion-chevron text-[10px] leading-none">▼</span>
+                    </div>
+                </button>
+
+                <div class="accordion-body px-4 pb-5 pt-3 text-sm">
+                    <form id="form-rsvp" onsubmit="App.submitRsvp(event)" class="space-y-3">
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Preencha seus dados abaixo para enviar sua confirmação pronta no WhatsApp do anfitrião:
+                        </p>
+
+                        <div>
+                            <label for="rsvp-name" class="block text-xs font-medium text-slate-300 mb-1">Seu nome completo *</label>
+                            <input type="text" id="rsvp-name" required placeholder="Ex: João Silva" class="field-control">
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <div>
+                                <label for="rsvp-adults" class="block text-xs font-medium text-slate-300 mb-1">Adultos</label>
+                                <select id="rsvp-adults" class="field-control">
+                                    <option value="1">1 adulto</option>
+                                    <option value="2" selected>2 adultos</option>
+                                    <option value="3">3 adultos</option>
+                                    <option value="4">4 adultos</option>
+                                    <option value="5">5 adultos</option>
+                                    <option value="6">6 ou mais</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="rsvp-kids" class="block text-xs font-medium text-slate-300 mb-1">Crianças</label>
+                                <select id="rsvp-kids" class="field-control">
+                                    <option value="0" selected>Nenhuma</option>
+                                    <option value="1">1 criança</option>
+                                    <option value="2">2 crianças</option>
+                                    <option value="3">3+ crianças</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="rsvp-notes" class="block text-xs font-medium text-slate-300 mb-1">Acompanhantes ou observações (opcional)</label>
+                            <input type="text" id="rsvp-notes" placeholder="Ex: Maria Silva, Pedro..." class="field-control">
+                        </div>
+
+                        <div>
+                            <label for="rsvp-status" class="block text-xs font-medium text-slate-300 mb-1">Situação do rateio</label>
+                            <select id="rsvp-status" class="field-control">
+                                <option value="Já paguei o rateio (Pix / Cartão)">Já paguei o rateio (Pix / Cartão)</option>
+                                <option value="Vou pagar até 26/12">Vou pagar até 26/12</option>
+                            </select>
+                        </div>
+
+                        <button type="submit"
+                                class="w-full py-3.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#05140d] font-bold text-sm shadow-lg cursor-pointer">
+                            ✔️ Enviar confirmação via WhatsApp
+                        </button>
+
+                        <button type="button" onclick="App.copyRsvpMessage()"
+                                class="w-full py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 font-semibold text-xs cursor-pointer">
+                            📋 Copiar texto da confirmação
+                        </button>
+                    </form>
+                </div>
+            </article>
+
+        </section>
+
+        <!-- =========================================================
+             BANNER FINAL & RODAPÉ
+        ========================================================== -->
+        <footer class="pt-2 space-y-6 text-center">
+            <div class="closing-banner shadow-xl">
+                <canvas id="canvas-closing" class="decorative-canvas" aria-hidden="true"></canvas>
+                <p class="relative z-10 font-editorial italic font-bold text-[28px] sm:text-[32px] text-white drop-shadow-[0_2px_14px_rgba(0,0,0,0.9)] px-4">
+                    Feliz Ano Novo! 🥂
+                </p>
+            </div>
+
+            <div class="flex items-center justify-center gap-3 text-[#e8c973] text-sm select-none" aria-hidden="true">
+                <span>✦</span>
+                <span>✦</span>
+                <span>✦</span>
+            </div>
+
+            <p class="text-[13.5px] sm:text-sm leading-relaxed text-slate-200 max-w-[380px] mx-auto">
+                <button type="button" onclick="App.jumpToSection('sec-rsvp')"
+                        class="underline font-semibold text-white hover:text-[#f5e2a6] bg-transparent border-0 p-0 cursor-pointer">
+                    Confirme sua presença
+                </button>
+                até sábado, <strong data-bind="deadline-full" class="text-white">26/12/2026</strong> e pague o rateio até essa data, para garantirmos comida e Coca-Cola para todo mundo. Traga sua melhor energia e venha brindar 2027 com a gente. 🥂
+            </p>
+
+            <div class="space-y-1.5 text-xs text-slate-400 pt-1">
+                <p>Réveillon em casa · 31/12/2026, a partir das 22h ·</p>
+                <p>· <span data-bind="address">Travessa Hilárion Quintana, 161 — SP</span></p>
+                <p class="text-[11px] text-slate-500 pt-3">Convite Digital • Réveillon 2026 → 2027</p>
+            </div>
+        </footer>
+    </main>
+
+    <!-- =========================================================
+         MODAL DE CONFIGURAÇÕES DO ANFITRIÃO (•••) COM PIN 2027
+    ========================================================== -->
+    <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 overflow-y-auto"
+         role="dialog" aria-modal="true" aria-label="Área do anfitrião">
+        <div class="bg-[#162342] border border-[#243663] rounded-2xl max-w-md w-full p-5 my-6 space-y-4 max-h-[90vh] overflow-y-auto shadow-2xl">
+            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                <div>
+                    <h3 class="font-editorial text-lg font-bold text-white">Área do Anfitrião</h3>
+                    <p id="settings-subtitle" class="text-[11px] text-slate-300">Acesso protegido por PIN de 4 dígitos</p>
+                </div>
+                <button type="button" onclick="App.closeSettingsModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs cursor-pointer">
+                    ✕
+                </button>
+            </div>
+
+            <!-- TELA DE BLOQUEIO POR PIN -->
+            <form id="form-pin-unlock" onsubmit="App.unlockSettings(event)" class="space-y-3.5 text-left text-xs py-1">
+                <div class="p-4 rounded-xl bg-[#091022] border border-[#d8b55b]/40 space-y-3 text-center">
+                    <div class="w-11 h-11 rounded-full bg-[#162342] border border-[#d8b55b]/50 flex items-center justify-center text-lg mx-auto">
+                        🔒
+                    </div>
+                    <p class="font-semibold text-white text-sm">Digite o PIN do anfitrião</p>
+                    <p class="text-[11.5px] text-slate-300 leading-relaxed">
+                        Apenas o organizador pode editar valores, chave Pix e links do Mercado Pago.
+                    </p>
+
+                    <div class="max-w-[200px] mx-auto">
+                        <label for="cfg-pin-input" class="sr-only">PIN de 4 dígitos</label>
+                        <input type="password" id="cfg-pin-input" inputmode="numeric" maxlength="4"
+                               autocomplete="off" placeholder="••••"
+                               class="field-control text-center text-lg font-bold tracking-[0.45em] tabular-nums">
+                    </div>
+
+                    <!-- Teclado Numérico Rápido para Mobile/Webview -->
+                    <div class="grid grid-cols-3 gap-1.5 max-w-[210px] mx-auto pt-1 tabular-nums">
+                        <button type="button" onclick="App.appendPinDigit('1')" class="py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white font-bold text-sm cursor-pointer">1</button>
+                        <button type="button" onclick="App.appendPinDigit('2')" class="py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white font-bold text-sm cursor-pointer">2</button>
+                        <button type="button" onclick="App.appendPinDigit('3')" class="py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white font-bold text-sm cursor-pointer">3</button>
+                        <button type="button" onclick="App.appendPinDigit('4')" class="py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white font-bold text-sm cursor-pointer">4</button>
+                        <button type="button" onclick="App.appendPinDigit('5')" class="py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white font-bold text-sm cursor-pointer">5</button>
+                        <button type="button" onclick="App.appendPinDigit('6')" class="py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white font-bold text-sm cursor-pointer">6</button>
+                        <button type="button" onclick="App.appendPinDigit('7')" class="py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white font-bold text-sm cursor-pointer">7</button>
+                        <button type="button" onclick="App.appendPinDigit('8')" class="py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white font-bold text-sm cursor-pointer">8</button>
+                        <button type="button" onclick="App.appendPinDigit('9')" class="py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white font-bold text-sm cursor-pointer">9</button>
+                        <button type="button" onclick="App.clearPinInput()" class="py-2 rounded-lg bg-white/5 hover:bg-white/15 text-slate-300 font-semibold text-xs cursor-pointer">Limpar</button>
+                        <button type="button" onclick="App.appendPinDigit('0')" class="py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white font-bold text-sm cursor-pointer">0</button>
+                        <button type="button" onclick="App.backspacePinDigit()" class="py-2 rounded-lg bg-white/5 hover:bg-white/15 text-slate-300 font-semibold text-xs cursor-pointer">⌫</button>
+                    </div>
+
+                    <p id="cfg-pin-error" class="hidden text-rose-400 text-[11.5px] font-semibold">
+                        PIN incorreto. Tente novamente.
+                    </p>
+                </div>
+
+                <div class="flex justify-end gap-2">
+                    <button type="button" onclick="App.closeSettingsModal()" class="px-4 py-2.5 rounded-xl bg-white/10 text-white font-semibold cursor-pointer">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="btn-gold px-5 py-2.5 rounded-xl text-xs">
+                        Desbloquear
+                    </button>
+                </div>
+            </form>
+
+            <!-- FORMULÁRIO DESBLOQUEADO DO ANFITRIÃO -->
+            <form id="form-settings" onsubmit="App.saveSettings(event)" class="hidden space-y-4 text-left text-xs">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="cfg-unit-price" class="block text-[#f5e2a6] mb-1 font-semibold">Valor por pessoa adulta (R$)</label>
+                        <input type="number" step="0.01" min="1" id="cfg-unit-price" oninput="App.refreshSettingsMpLabels()" required class="field-control font-bold">
+                    </div>
+                    <div>
+                        <label for="cfg-whatsapp" class="block text-slate-300 mb-1 font-medium">WhatsApp (DDI + DDD)</label>
+                        <input type="tel" id="cfg-whatsapp" required placeholder="5511999999999" class="field-control">
+                    </div>
+                </div>
+
+                <!-- Alterar PIN -->
+                <div class="p-3 rounded-xl bg-[#091022] border border-[#d8b55b]/35 space-y-2">
+                    <p class="font-bold text-[#e8c973] uppercase tracking-wider text-[11px]">🔐 Alterar PIN de 4 dígitos</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 items-center">
+                        <div>
+                            <label for="cfg-new-pin" class="block text-slate-300 mb-1">Novo PIN</label>
+                            <input type="text" id="cfg-new-pin" inputmode="numeric" maxlength="4" required
+                                   class="field-control font-mono tracking-[0.3em] text-center font-bold tabular-nums">
+                        </div>
+                        <p class="text-[11px] text-slate-400 leading-relaxed pt-3 sm:pt-4">
+                            Exigido sempre que alguém tocar em <strong>•••</strong> no topo.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Dados Pix -->
+                <div class="p-3 rounded-xl bg-[#091022] border border-white/10 space-y-2.5">
+                    <p class="font-bold text-emerald-400 uppercase tracking-wider text-[11px]">💚 Dados do Pix</p>
+                    <div>
+                        <label for="cfg-pix-key" class="block text-slate-300 mb-1">Chave Pix (EVP, CPF, e-mail ou celular)</label>
+                        <input type="text" id="cfg-pix-key" required class="field-control font-mono text-xs">
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label for="cfg-pix-receiver" class="block text-slate-300 mb-1">Recebedor</label>
+                            <input type="text" id="cfg-pix-receiver" required class="field-control">
+                        </div>
+                        <div>
+                            <label for="cfg-pix-bank" class="block text-slate-300 mb-1">Cidade</label>
+                            <input type="text" id="cfg-pix-bank" required class="field-control">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6 Links Mercado Pago -->
+                <div class="p-3 rounded-xl bg-[#091022] border border-white/10 space-y-2.5">
+                    <p class="font-bold text-[#e8c973] uppercase tracking-wider text-[11px]">💳 Links do Mercado Pago (1 a 6 adultos)</p>
+                    <div id="cfg-mp-inputs" class="space-y-2"></div>
+                </div>
+
+                <!-- Endereço & Prazo -->
+                <div class="p-3 rounded-xl bg-[#091022] border border-white/10 space-y-2.5">
+                    <p class="font-bold text-sky-400 uppercase tracking-wider text-[11px]">📍 Endereço & Prazo</p>
+                    <div>
+                        <label for="cfg-address" class="block text-slate-300 mb-1">Endereço completo</label>
+                        <input type="text" id="cfg-address" required class="field-control">
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <div>
+                            <label for="cfg-maps-url" class="block text-slate-300 mb-1">URL Google Maps</label>
+                            <input type="url" id="cfg-maps-url" required class="field-control">
+                        </div>
+                        <div>
+                            <label for="cfg-deadline" class="block text-slate-300 mb-1">Prazo (DD/MM/AAAA)</label>
+                            <input type="text" id="cfg-deadline" required class="field-control">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between gap-2 pt-2 border-t border-white/10">
+                    <button type="button" onclick="App.resetSettings()" class="text-slate-400 hover:text-rose-400 px-2 py-2 bg-transparent border-0 cursor-pointer">
+                        Restaurar padrão
+                    </button>
+                    <div class="flex gap-2">
+                        <button type="button" onclick="App.closeSettingsModal()" class="px-4 py-2.5 rounded-xl bg-white/10 text-white font-semibold cursor-pointer">
+                            Cancelar
+                        </button>
+                        <button type="submit" class="btn-gold px-5 py-2.5 rounded-xl text-xs">
+                            Salvar tudo
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- TOAST DE FEEDBACK -->
+    <div id="ui-toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 px-4 py-2.5 rounded-full bg-[#080d1a] border border-[#d8b55b]/80 text-white text-xs font-semibold shadow-2xl whitespace-nowrap pointer-events-none">
+        <span class="text-[#e8c973]">✓</span>
+        <span id="ui-toast-msg">Ação concluída!</span>
+    </div>
+
+    <!-- =========================================================
+         JAVASCRIPT BLINDADO, SIMPLES E ZERO-FALHAS
+    ========================================================== -->
+    <script>
+        var App = (function () {
+            "use strict";
+
+            var STORAGE_KEY = "reveillon_casa_2027_v5";
+
+            var FALLBACK_DACHSHUND_SVG =
+                "data:image/svg+xml;utf8," +
+                encodeURIComponent(
+                    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">' +
+                        '<defs>' +
+                            '<radialGradient id="g" cx="50%" cy="35%" r="70%">' +
+                                '<stop offset="0%" stop-color="#1e336b"/>' +
+                                '<stop offset="100%" stop-color="#0b132b"/>' +
+                            '</radialGradient>' +
+                        '</defs>' +
+                        '<rect width="120" height="120" fill="url(#g)"/>' +
+                        '<path d="M35 38 C20 42 15 66 22 83 C26 91 36 88 39 76 Z" fill="#1e222b"/>' +
+                        '<path d="M85 38 C100 42 105 66 98 83 C94 91 84 88 81 76 Z" fill="#1e222b"/>' +
+                        '<circle cx="26" cy="64" r="4" fill="#9ca3af" opacity="0.5"/>' +
+                        '<circle cx="94" cy="66" r="4.5" fill="#9ca3af" opacity="0.5"/>' +
+                        '<rect x="44" y="76" width="32" height="28" rx="10" fill="#6b7280"/>' +
+                        '<rect x="41" y="88" width="38" height="9" rx="4.5" fill="#e15b8c"/>' +
+                        '<circle cx="60" cy="99" r="4.5" fill="#e5e7eb"/>' +
+                        '<ellipse cx="60" cy="54" rx="25" ry="27" fill="#9ca3af"/>' +
+                        '<path d="M39 43 C44 31 56 28 63 34 C55 41 47 45 39 43 Z" fill="#1f242d"/>' +
+                        '<path d="M66 31 C76 32 82 40 81 49 C74 46 69 40 66 31 Z" fill="#1f242d"/>' +
+                        '<ellipse cx="49" cy="44" rx="5.5" ry="3" fill="#dfa05a"/>' +
+                        '<ellipse cx="71" cy="44" rx="5.5" ry="3" fill="#dfa05a"/>' +
+                        '<circle cx="48" cy="53" r="5" fill="#111827"/>' +
+                        '<circle cx="72" cy="53" r="5" fill="#111827"/>' +
+                        '<circle cx="46.5" cy="51.5" r="1.7" fill="#ffffff"/>' +
+                        '<circle cx="70.5" cy="51.5" r="1.7" fill="#ffffff"/>' +
+                        '<ellipse cx="60" cy="67" rx="14" ry="12" fill="#e4a866"/>' +
+                        '<ellipse cx="60" cy="61" rx="6" ry="4.2" fill="#111827"/>' +
+                        '<path d="M52 71 Q60 76 68 71" stroke="#37251b" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+                    '</svg>'
+                );
+
+            var DEFAULT_STATE = {
+                adminPin: "2027",
+                unitPrice: 60,
+                deadlineFull: "26/12/2026",
+                whatsapp: "5511999999999",
+                pixKey: "97209ae8-bd73-4f4f-bef1-ac1d1235f2e4",
+                pixReceiver: "RICARDO B SAMPAIO",
+                pixCity: "SAO PAULO",
+                address: "Travessa Hilárion Quintana, 161 — SP",
+                mapsUrl: "https://www.google.com/maps/search/?api=1&query=Travessa+Hilarion+Quintana+161+Sao+Paulo",
+                avatarUrl: "watermarked_img_153762303891192439.jpg",
+                mpLinks: {
+                    1: "https://mpago.li/32pdxFX",
+                    2: "https://mpago.li/1gBBc74",
+                    3: "https://mpago.li/2YZoxkb",
+                    4: "https://mpago.li/15rJz3P",
+                    5: "https://mpago.li/2xHtzgv",
+                    6: "https://mpago.li/2xEndw9"
+                }
+            };
+
+            var config = cloneConfig(DEFAULT_STATE);
+            var selectedQty = null;
+            var selectedMethod = null;
+            var currentPixPayload = "";
+            var toastTimer = null;
+
+            function cloneConfig(src) {
+                return {
+                    adminPin: src.adminPin,
+                    unitPrice: src.unitPrice,
+                    deadlineFull: src.deadlineFull,
+                    whatsapp: src.whatsapp,
+                    pixKey: src.pixKey,
+                    pixReceiver: src.pixReceiver,
+                    pixCity: src.pixCity,
+                    address: src.address,
+                    mapsUrl: src.mapsUrl,
+                    avatarUrl: src.avatarUrl,
+                    mpLinks: {
+                        1: src.mpLinks[1],
+                        2: src.mpLinks[2],
+                        3: src.mpLinks[3],
+                        4: src.mpLinks[4],
+                        5: src.mpLinks[5],
+                        6: src.mpLinks[6]
+                    }
+                };
+            }
+
+            function loadStorage() {
+                try {
+                    var raw = window.localStorage.getItem(STORAGE_KEY);
+                    if (!raw) return;
+                    var parsed = JSON.parse(raw);
+                    if (/^\d{4}$/.test(String(parsed.adminPin || ""))) config.adminPin = String(parsed.adminPin);
+                    if (Number(parsed.unitPrice) > 0) config.unitPrice = Number(parsed.unitPrice);
+                    if (parsed.deadlineFull) config.deadlineFull = String(parsed.deadlineFull);
+                    if (parsed.whatsapp) config.whatsapp = String(parsed.whatsapp);
+                    if (parsed.pixKey) config.pixKey = String(parsed.pixKey);
+                    if (parsed.pixReceiver) config.pixReceiver = String(parsed.pixReceiver);
+                    if (parsed.pixCity) config.pixCity = String(parsed.pixCity);
+                    if (parsed.address) config.address = String(parsed.address);
+                    if (parsed.mapsUrl) config.mapsUrl = String(parsed.mapsUrl);
+                    if (parsed.mpLinks) {
+                        for (var i = 1; i <= 6; i++) {
+                            if (parsed.mpLinks[i]) config.mpLinks[i] = String(parsed.mpLinks[i]).trim();
+                        }
+                    }
+                } catch (e) {
+                    // Storage bloqueado pelo navegador/webview
+                }
+            }
+
+            function saveStorage() {
+                try {
+                    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(config));
+                } catch (e) {
+                    // Ignora erro de storage
+                }
+            }
+
+            /* ---------------------------------------------------------
+               FORMATAÇÃO E FEEDBACK VISUAL
+            ---------------------------------------------------------- */
+            function formatBRL(val) {
+                var num = Number(val) || 0;
+                return "R$ " + num.toFixed(2).replace(".", ",");
+            }
+
+            function getShortDeadline(full) {
+                var parts = String(full || "26/12/2026").split("/");
+                return parts.length >= 2 ? parts[0] + "/" + parts[1] : full;
+            }
+
+            function showToast(msg) {
+                var el = document.getElementById("ui-toast");
+                var txt = document.getElementById("ui-toast-msg");
+                if (!el || !txt) return;
+                txt.textContent = msg;
+                el.classList.remove("hidden");
+                el.classList.add("flex");
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(function () {
+                    el.classList.add("hidden");
+                    el.classList.remove("flex");
+                }, 3000);
+            }
+
+            function copyToClipboard(text, message) {
+                var ta = document.createElement("textarea");
+                ta.value = text;
+                ta.setAttribute("readonly", "");
+                ta.style.position = "fixed";
+                ta.style.left = "-9999px";
+                document.body.appendChild(ta);
+                ta.select();
+                ta.setSelectionRange(0, 99999);
+                try {
+                    document.execCommand("copy");
+                    showToast(message);
+                } catch (e) {
+                    showToast("Não foi possível copiar automaticamente.");
+                }
+                document.body.removeChild(ta);
+            }
+
+            /* ---------------------------------------------------------
+               GERADOR DE PIX EMVCo BR CODE + CRC16-CCITT (0x1021)
+            ---------------------------------------------------------- */
+            function emvField(id, value) {
+                var len = String(value.length);
+                if (len.length < 2) len = "0" + len;
+                return id + len + value;
+            }
+
+            function sanitizeAscii(str, maxLen) {
+                return String(str || "")
+                    .normalize("NFD")
+                    .replace(/[\u0300-\u036f]/g, "")
+                    .replace(/[^a-zA-Z0-9 ]/g, "")
+                    .trim()
+                    .slice(0, maxLen);
+            }
+
+            function computeCrc16(payload) {
+                var crc = 0xffff;
+                for (var i = 0; i < payload.length; i++) {
+                    crc ^= payload.charCodeAt(i) << 8;
+                    for (var j = 0; j < 8; j++) {
+                        if ((crc & 0x8000) !== 0) {
+                            crc = ((crc << 1) ^ 0x1021) & 0xffff;
+                        } else {
+                            crc = (crc << 1) & 0xffff;
+                        }
+                    }
+                }
+                var hex = crc.toString(16).toUpperCase();
+                while (hex.length < 4) hex = "0" + hex;
+                return hex;
+            }
+
+            function buildPixBrCode(amount) {
+                var key = String(config.pixKey || "").trim();
+                var receiver = sanitizeAscii(config.pixReceiver, 25) || "RICARDO B SAMPAIO";
+                var city = sanitizeAscii(config.pixCity, 15) || "SAO PAULO";
+                var merchantInfo = emvField("00", "br.gov.bcb.pix") + emvField("01", key);
+                var amountField = Number(amount) > 0 ? emvField("54", Number(amount).toFixed(2)) : "";
+                var additionalData = emvField("05", "***");
+
+                var body =
+                    emvField("00", "01") +
+                    emvField("26", merchantInfo) +
+                    emvField("52", "0000") +
+                    emvField("53", "986") +
+                    amountField +
+                    emvField("58", "BR") +
+                    emvField("59", receiver) +
+                    emvField("60", city) +
+                    emvField("62", additionalData) +
+                    "6304";
+
+                return body + computeCrc16(body);
+            }
+
+            function renderQrCode(payload) {
+                var box = document.getElementById("pix-qr-box");
+                if (!box) return;
+                box.innerHTML = "";
+
+                var img = document.createElement("img");
+                img.alt = "QR Code Pix";
+                img.width = 180;
+                img.height = 180;
+                img.style.borderRadius = "8px";
+                img.src = "https://api.qrserver.com/v1/create-qr-code/?size=180x180&margin=2&data=" + encodeURIComponent(payload);
+                img.onerror = function () {
+                    box.innerHTML =
+                        '<div style="width:180px;height:180px;display:flex;align-items:center;justify-content:center;padding:12px;text-align:center;color:#080d1a;font-size:11px;font-weight:700;">' +
+                        "Use o botão Copiar Pix Copia e Cola abaixo para pagar no app do seu banco." +
+                        "</div>";
+                };
+                box.appendChild(img);
+            }
+
+            /* ---------------------------------------------------------
+               SINCRONIZAÇÃO GLOBAL DOS TEXTOS DA INTERFACE
+            ---------------------------------------------------------- */
+            function syncUI() {
+                var unitStr = formatBRL(config.unitPrice);
+                var shortDate = getShortDeadline(config.deadlineFull);
+
+                var unitEls = document.querySelectorAll('[data-bind="unit-price"]');
+                for (var i = 0; i < unitEls.length; i++) unitEls[i].textContent = unitStr;
+
+                var fullEls = document.querySelectorAll('[data-bind="deadline-full"]');
+                for (var j = 0; j < fullEls.length; j++) fullEls[j].textContent = config.deadlineFull;
+
+                var shortEls = document.querySelectorAll('[data-bind="deadline-short"]');
+                for (var k = 0; k < shortEls.length; k++) shortEls[k].textContent = shortDate;
+
+                var addrEls = document.querySelectorAll('[data-bind="address"]');
+                for (var m = 0; m < addrEls.length; m++) addrEls[m].textContent = config.address;
+
+                var recEls = document.querySelectorAll('[data-bind="pix-receiver"]');
+                for (var n = 0; n < recEls.length; n++) recEls[n].textContent = config.pixReceiver;
+
+                var bankEls = document.querySelectorAll('[data-bind="pix-bank"]');
+                for (var p = 0; p < bankEls.length; p++) bankEls[p].textContent = config.pixCity;
+
+                var rawKeyEl = document.getElementById("ui-pix-raw-key");
+                if (rawKeyEl) rawKeyEl.textContent = config.pixKey;
+
+                var mapsEl = document.getElementById("ui-maps-link");
+                if (mapsEl) mapsEl.href = config.mapsUrl;
+
+                var avatarEl = document.getElementById("ui-avatar-img");
+                if (avatarEl) {
+                    avatarEl.onerror = function () {
+                        avatarEl.onerror = null;
+                        avatarEl.src = FALLBACK_DACHSHUND_SVG;
+                    };
+                    avatarEl.src = config.avatarUrl || FALLBACK_DACHSHUND_SVG;
+                }
+
+                renderPaymentFlow();
+            }
+
+            /* ---------------------------------------------------------
+               FLUXO DE PAGAMENTO (COMBO BOX 1..6 + PIX + MERCADO PAGO)
+            ---------------------------------------------------------- */
+            function renderPaymentFlow() {
+                var selectEl = document.getElementById("select-people-qty");
+                var summaryEl = document.getElementById("ui-group-summary");
+                var step2El = document.getElementById("ui-step2-box");
+                var pixPanel = document.getElementById("ui-pix-panel");
+                var cardPanel = document.getElementById("ui-card-panel");
+                var btnPix = document.getElementById("btn-choose-pix");
+                var btnCard = document.getElementById("btn-choose-card");
+
+                if (selectEl) {
+                    var currentVal = selectedQty ? String(selectedQty) : "";
+                    selectEl.innerHTML = '<option value="">Selecione a quantidade de pessoas...</option>';
+                    for (var qty = 1; qty <= 6; qty++) {
+                        var opt = document.createElement("option");
+                        opt.value = String(qty);
+                        var txt = qty === 1 ? "1 pessoa adulta" : qty + " pessoas adultas";
+                        opt.textContent = txt + " — " + formatBRL(config.unitPrice * qty);
+                        if (currentVal === String(qty)) opt.selected = true;
+                        selectEl.appendChild(opt);
+                    }
+                }
+
+                if (!selectedQty) {
+                    if (summaryEl) {
+                        summaryEl.innerHTML =
+                            '<p class="text-xs text-slate-300 leading-relaxed">👆 Selecione acima de 1 a 6 pessoas adultas para ver o total do grupo.</p>';
+                    }
+                    if (step2El) step2El.classList.add("hidden");
+                    if (pixPanel) pixPanel.classList.add("hidden");
+                    if (cardPanel) cardPanel.classList.add("hidden");
+                    return;
+                }
+
+                var total = config.unitPrice * selectedQty;
+                var totalStr = formatBRL(total);
+                var groupLabel = selectedQty === 1 ? "1 pessoa adulta" : selectedQty + " pessoas adultas";
+
+                if (summaryEl) {
+                    summaryEl.innerHTML =
+                        '<div class="rounded-xl bg-[#080d1a] border border-[#d8b55b]/50 px-3.5 py-3 flex items-center justify-between gap-2">' +
+                            '<div>' +
+                                '<span class="block text-[11px] uppercase tracking-wider text-slate-400">Total do grupo</span>' +
+                                '<span class="block text-xs font-semibold text-[#f5e2a6]">' + groupLabel + '</span>' +
+                            '</div>' +
+                            '<span class="font-editorial text-xl sm:text-2xl font-extrabold text-white">' + totalStr + '</span>' +
+                        '</div>';
+                }
+
+                if (step2El) step2El.classList.remove("hidden");
+
+                if (btnPix) {
+                    if (selectedMethod === "pix") btnPix.classList.add("is-selected");
+                    else btnPix.classList.remove("is-selected");
+                }
+                if (btnCard) {
+                    if (selectedMethod === "card") btnCard.classList.add("is-selected");
+                    else btnCard.classList.remove("is-selected");
+                }
+
+                if (selectedMethod === "pix") {
+                    if (pixPanel) pixPanel.classList.remove("hidden");
+                    if (cardPanel) cardPanel.classList.add("hidden");
+                    var pixTot = document.getElementById("ui-pix-total");
+                    var pixBtn = document.getElementById("ui-pix-btn-amount");
+                    if (pixTot) pixTot.textContent = totalStr;
+                    if (pixBtn) pixBtn.textContent = totalStr;
+                    currentPixPayload = buildPixBrCode(total);
+                    renderQrCode(currentPixPayload);
+                } else if (selectedMethod === "card") {
+                    if (cardPanel) cardPanel.classList.remove("hidden");
+                    if (pixPanel) pixPanel.classList.add("hidden");
+                    var lbl = document.getElementById("ui-mp-group-label");
+                    var tot = document.getElementById("ui-mp-group-total");
+                    var cta = document.getElementById("ui-mp-btn-label");
+                    if (lbl) lbl.textContent = groupLabel;
+                    if (tot) tot.textContent = totalStr;
+                    if (cta) cta.textContent = "Pagar " + totalStr + " no cartão →";
+                } else {
+                    if (pixPanel) pixPanel.classList.add("hidden");
+                    if (cardPanel) cardPanel.classList.add("hidden");
+                }
+            }
+
+            /* ---------------------------------------------------------
+               AÇÕES PÚBLICAS INVOCADAS PELOS BOTÕES
+            ---------------------------------------------------------- */
+            function openDrawer() {
+                var el = document.getElementById("quick-drawer");
+                if (el) el.classList.remove("hidden");
+            }
+
+            function closeDrawer() {
+                var el = document.getElementById("quick-drawer");
+                if (el) el.classList.add("hidden");
+            }
+
+            function scrollToTop() {
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+
+            function toggleAccordion(sectionId) {
+                var target = document.getElementById(sectionId);
+                if (!target) return;
+                var wasOpen = target.classList.contains("is-open");
+
+                var allCards = document.querySelectorAll(".accordion-card");
+                for (var i = 0; i < allCards.length; i++) {
+                    allCards[i].classList.remove("is-open");
+                    var trig = allCards[i].querySelector(".accordion-trigger");
+                    if (trig) trig.setAttribute("aria-expanded", "false");
+                }
+
+                if (!wasOpen) {
+                    target.classList.add("is-open");
+                    var openTrig = target.querySelector(".accordion-trigger");
+                    if (openTrig) openTrig.setAttribute("aria-expanded", "true");
+                }
+            }
+
+            function jumpToSection(sectionId) {
+                closeDrawer();
+                var target = document.getElementById(sectionId);
+                if (!target) return;
+
+                var allCards = document.querySelectorAll(".accordion-card");
+                for (var i = 0; i < allCards.length; i++) {
+                    allCards[i].classList.remove("is-open");
+                    var trig = allCards[i].querySelector(".accordion-trigger");
+                    if (trig) trig.setAttribute("aria-expanded", "false");
+                }
+
+                target.classList.add("is-open");
+                var openTrig = target.querySelector(".accordion-trigger");
+                if (openTrig) openTrig.setAttribute("aria-expanded", "true");
+
+                setTimeout(function () {
+                    var top = target.getBoundingClientRect().top + window.pageYOffset - 76;
+                    window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+                }, 60);
+            }
+
+            function copyAddress() {
+                copyToClipboard(config.address, "Endereço copiado!");
+            }
+
+            function onQuantityChange(val) {
+                var qty = parseInt(val, 10);
+                if (qty >= 1 && qty <= 6) {
+                    selectedQty = qty;
+                } else {
+                    selectedQty = null;
+                    selectedMethod = null;
+                }
+                renderPaymentFlow();
+            }
+
+            function choosePaymentMethod(method) {
+                if (!selectedQty) {
+                    showToast("Selecione primeiro a quantidade de pessoas.");
+                    return;
+                }
+                selectedMethod = method === "pix" || method === "card" ? method : null;
+                renderPaymentFlow();
+            }
+
+            function copyPixCode() {
+                if (!currentPixPayload) return;
+                copyToClipboard(currentPixPayload, "Pix Copia e Cola copiado com o valor!");
+            }
+
+            function copyPixKeyOnly() {
+                copyToClipboard(config.pixKey, "Chave Pix aleatória copiada!");
+            }
+
+            function sendPixReceiptWhatsapp() {
+                var qty = selectedQty || 1;
+                var totalStr = formatBRL(config.unitPrice * qty);
+                var label = qty === 1 ? "1 pessoa adulta" : qty + " pessoas adultas";
+                var text =
+                    "Olá! Segue meu comprovante do Pix referente ao rateio do *Réveillon em Casa 2027* 🥂\n" +
+                    "• Grupo: *" + label + "*\n" +
+                    "• Valor pago: *" + totalStr + "*";
+                var phone = String(config.whatsapp || "").replace(/\D/g, "");
+                var url = "https://wa.me/" + phone + "?text=" + encodeURIComponent(text);
+                var win = window.open(url, "_blank", "noopener,noreferrer");
+                if (!win) window.location.href = url;
+            }
+
+            function redirectToMercadoPago() {
+                if (!selectedQty) {
+                    showToast("Selecione a quantidade de pessoas primeiro.");
+                    return;
+                }
+                var url = config.mpLinks[selectedQty];
+                if (!url) {
+                    showToast("Link de pagamento não configurado.");
+                    return;
+                }
+                var win = window.open(url, "_blank", "noopener,noreferrer");
+                if (!win) window.location.href = url;
+            }
+
+            function buildRsvpMessage() {
+                var name = (document.getElementById("rsvp-name").value || "").trim();
+                var adults = document.getElementById("rsvp-adults").value;
+                var kids = document.getElementById("rsvp-kids").value;
+                var notes = (document.getElementById("rsvp-notes").value || "").trim();
+                var status = document.getElementById("rsvp-status").value;
+
+                var lines = [
+                    "🥂 *Confirmação de Presença — Réveillon em Casa 2027*",
+                    "",
+                    "• *Nome:* " + (name || "Convidado"),
+                    "• *Adultos:* " + adults,
+                    "• *Crianças:* " + kids
+                ];
+                if (notes) lines.push("• *Observações:* " + notes);
+                lines.push("• *Rateio:* " + status);
+                return lines.join("\n");
+            }
+
+            function submitRsvp(e) {
+                if (e && e.preventDefault) e.preventDefault();
+                var text = buildRsvpMessage();
+                var phone = String(config.whatsapp || "").replace(/\D/g, "");
+                var url = "https://wa.me/" + phone + "?text=" + encodeURIComponent(text);
+                var win = window.open(url, "_blank", "noopener,noreferrer");
+                if (!win) window.location.href = url;
+            }
+
+            function copyRsvpMessage() {
+                copyToClipboard(buildRsvpMessage(), "Texto da confirmação copiado!");
+            }
+
+            function shareInvite() {
+                closeDrawer();
+                if (navigator.share && window.location.protocol.indexOf("http") === 0) {
+                    navigator.share({
+                        title: "Réveillon em Casa 2027",
+                        text: "Você é nosso convidado para o Réveillon em Casa 2026 → 2027!",
+                        url: window.location.href
+                    }).catch(function () {});
+                } else {
+                    copyToClipboard(window.location.href, "Link do convite copiado!");
+                }
+            }
+
+            /* ---------------------------------------------------------
+               MODAL DO ANFITRIÃO COM BLOQUEIO POR PIN
+            ---------------------------------------------------------- */
+            function openSettingsModal() {
+                closeDrawer();
+                var modal = document.getElementById("settings-modal");
+                var pinForm = document.getElementById("form-pin-unlock");
+                var settingsForm = document.getElementById("form-settings");
+                var pinInput = document.getElementById("cfg-pin-input");
+                var pinError = document.getElementById("cfg-pin-error");
+                var subtitle = document.getElementById("settings-subtitle");
+
+                if (pinForm) pinForm.classList.remove("hidden");
+                if (settingsForm) settingsForm.classList.add("hidden");
+                if (pinError) pinError.classList.add("hidden");
+                if (subtitle) subtitle.textContent = "Acesso protegido por PIN de 4 dígitos";
+                if (pinInput) pinInput.value = "";
+
+                if (modal) {
+                    modal.classList.remove("hidden");
+                    modal.classList.add("flex");
+                }
+            }
+
+            function closeSettingsModal() {
+                var modal = document.getElementById("settings-modal");
+                if (modal) {
+                    modal.classList.add("hidden");
+                    modal.classList.remove("flex");
+                }
+            }
+
+            function appendPinDigit(digit) {
+                var input = document.getElementById("cfg-pin-input");
+                if (!input) return;
+                if (input.value.length < 4) {
+                    input.value += String(digit);
+                }
+            }
+
+            function clearPinInput() {
+                var input = document.getElementById("cfg-pin-input");
+                var err = document.getElementById("cfg-pin-error");
+                if (input) input.value = "";
+                if (err) err.classList.add("hidden");
+            }
+
+            function backspacePinDigit() {
+                var input = document.getElementById("cfg-pin-input");
+                if (!input) return;
+                input.value = input.value.slice(0, -1);
+            }
+
+            function buildMpInputsHtml(unitVal) {
+                var container = document.getElementById("cfg-mp-inputs");
+                if (!container) return;
+                var existing = {};
+                var currentInputs = container.querySelectorAll("[data-mp-qty]");
+                for (var i = 0; i < currentInputs.length; i++) {
+                    existing[currentInputs[i].getAttribute("data-mp-qty")] = currentInputs[i].value;
+                }
+
+                container.innerHTML = "";
+                for (var qty = 1; qty <= 6; qty++) {
+                    var labelTxt = (qty === 1 ? "1 adulto" : qty + " adultos") + " (" + formatBRL(unitVal * qty) + ")";
+                    var val = existing[qty] !== undefined ? existing[qty] : config.mpLinks[qty] || "";
+                    var row = document.createElement("div");
+                    row.innerHTML =
+                        '<label class="block text-slate-300 mb-1">' + labelTxt + "</label>" +
+                        '<input type="url" data-mp-qty="' + qty + '" value="' + val.replace(/"/g, "&quot;") + '" required class="field-control text-xs">';
+                    container.appendChild(row);
+                }
+            }
+
+            function refreshSettingsMpLabels() {
+                var raw = parseFloat(document.getElementById("cfg-unit-price").value);
+                var unit = raw > 0 ? raw : config.unitPrice;
+                buildMpInputsHtml(unit);
+            }
+
+            function unlockSettings(e) {
+                if (e && e.preventDefault) e.preventDefault();
+                var pinInput = document.getElementById("cfg-pin-input");
+                var pinError = document.getElementById("cfg-pin-error");
+                var entered = pinInput ? pinInput.value.trim() : "";
+
+                if (entered !== String(config.adminPin)) {
+                    if (pinError) pinError.classList.remove("hidden");
+                    if (pinInput) pinInput.value = "";
+                    return;
+                }
+
+                if (pinError) pinError.classList.add("hidden");
+
+                document.getElementById("cfg-new-pin").value = config.adminPin;
+                document.getElementById("cfg-unit-price").value = config.unitPrice;
+                document.getElementById("cfg-whatsapp").value = config.whatsapp;
+                document.getElementById("cfg-pix-key").value = config.pixKey;
+                document.getElementById("cfg-pix-receiver").value = config.pixReceiver;
+                document.getElementById("cfg-pix-bank").value = config.pixCity;
+                document.getElementById("cfg-address").value = config.address;
+                document.getElementById("cfg-maps-url").value = config.mapsUrl;
+                document.getElementById("cfg-deadline").value = config.deadlineFull;
+                buildMpInputsHtml(config.unitPrice);
+
+                document.getElementById("form-pin-unlock").classList.add("hidden");
+                document.getElementById("form-settings").classList.remove("hidden");
+                document.getElementById("settings-subtitle").textContent = "Edite valores, PIN, Pix, links Mercado Pago e endereço";
+            }
+
+            function saveSettings(e) {
+                if (e && e.preventDefault) e.preventDefault();
+                var newPin = (document.getElementById("cfg-new-pin").value || "").trim();
+                if (!/^\d{4}$/.test(newPin)) {
+                    showToast("O PIN deve ter exatamente 4 números.");
+                    return;
+                }
+
+                var newUnit = parseFloat(document.getElementById("cfg-unit-price").value);
+                if (newUnit > 0) config.unitPrice = newUnit;
+
+                config.adminPin = newPin;
+                config.whatsapp = (document.getElementById("cfg-whatsapp").value || "").trim() || config.whatsapp;
+                config.pixKey = (document.getElementById("cfg-pix-key").value || "").trim() || config.pixKey;
+                config.pixReceiver = (document.getElementById("cfg-pix-receiver").value || "").trim() || config.pixReceiver;
+                config.pixCity = (document.getElementById("cfg-pix-bank").value || "").trim() || config.pixCity;
+                config.address = (document.getElementById("cfg-address").value || "").trim() || config.address;
+                config.mapsUrl = (document.getElementById("cfg-maps-url").value || "").trim() || config.mapsUrl;
+                config.deadlineFull = (document.getElementById("cfg-deadline").value || "").trim() || config.deadlineFull;
+
+                var inputs = document.querySelectorAll("[data-mp-qty]");
+                for (var i = 0; i < inputs.length; i++) {
+                    var q = Number(inputs[i].getAttribute("data-mp-qty"));
+                    config.mpLinks[q] = (inputs[i].value || "").trim();
+                }
+
+                saveStorage();
+                syncUI();
+                closeSettingsModal();
+                showToast("Configurações salvas com sucesso!");
+            }
+
+            function resetSettings() {
+                config = cloneConfig(DEFAULT_STATE);
+                try {
+                    window.localStorage.removeItem(STORAGE_KEY);
+                } catch (e) {}
+                syncUI();
+                closeSettingsModal();
+                showToast("Padrão restaurado!");
+            }
+
+            /* ---------------------------------------------------------
+               CONTAGEM REGRESSIVA & CANVAS DECORATIVO ISOLADO
+            ---------------------------------------------------------- */
+            function startCountdown() {
+                var targetMs = new Date("2026-12-31T22:00:00-03:00").getTime();
+
+                function tick() {
+                    var diff = Math.max(0, targetMs - Date.now());
+                    var days = Math.floor(diff / 86400000);
+                    var hours = Math.floor((diff % 86400000) / 3600000);
+                    var mins = Math.floor((diff % 3600000) / 60000);
+                    var secs = Math.floor((diff % 60000) / 1000);
+
+                    var d = document.getElementById("cd-days");
+                    var h = document.getElementById("cd-hours");
+                    var m = document.getElementById("cd-minutes");
+                    var s = document.getElementById("cd-seconds");
+
+                    if (d) d.textContent = days < 10 ? "0" + days : String(days);
+                    if (h) h.textContent = hours < 10 ? "0" + hours : String(hours);
+                    if (m) m.textContent = mins < 10 ? "0" + mins : String(mins);
+                    if (s) s.textContent = secs < 10 ? "0" + secs : String(secs);
+                }
+
+                tick();
+                setInterval(tick, 1000);
+            }
+
+            function initFireworks(canvasId) {
+                try {
+                    var canvas = document.getElementById(canvasId);
+                    if (!canvas || !canvas.getContext) return;
+                    var ctx = canvas.getContext("2d");
+                    var w = 0;
+                    var h = 0;
+                    var stars = [];
+                    var sparks = [];
+
+                    function resize() {
+                        var rect = canvas.getBoundingClientRect();
+                        w = Math.max(1, rect.width);
+                        h = Math.max(1, rect.height);
+                        canvas.width = w;
+                        canvas.height = h;
+                        stars = [];
+                        for (var i = 0; i < 32; i++) {
+                            stars.push({
+                                x: Math.random() * w,
+                                y: Math.random() * h * 0.75,
+                                r: Math.random() * 1.3 + 0.4,
+                                phase: Math.random() * 6.28
+                            });
+                        }
+                    }
+
+                    function burst() {
+                        var cx = w * (0.2 + Math.random() * 0.6);
+                        var cy = h * (0.14 + Math.random() * 0.3);
+                        var colors = ["#f5e2a6", "#e8c973", "#ffffff", "#fbbf24"];
+                        var color = colors[Math.floor(Math.random() * colors.length)];
+                        for (var i = 0; i < 20; i++) {
+                            var ang = (6.283 * i) / 20;
+                            var spd = 0.6 + Math.random() * 1.2;
+                            sparks.push({
+                                x: cx,
+                                y: cy,
+                                vx: Math.cos(ang) * spd,
+                                vy: Math.sin(ang) * spd,
+                                life: 1,
+                                color: color
+                            });
+                        }
+                    }
+
+                    resize();
+                    window.addEventListener("resize", resize);
+                    burst();
+
+                    var frame = 0;
+                    function loop() {
+                        frame++;
+                        ctx.clearRect(0, 0, w, h);
+
+                        for (var i = 0; i < stars.length; i++) {
+                            var s = stars[i];
+                            var a = 0.25 + 0.4 * Math.sin(frame * 0.03 + s.phase);
+                            ctx.fillStyle = "rgba(245, 226, 166, " + a.toFixed(2) + ")";
+                            ctx.beginPath();
+                            ctx.arc(s.x, s.y, s.r, 0, 6.283);
+                            ctx.fill();
+                        }
+
+                        if (frame % 120 === 0 && sparks.length < 80) burst();
+
+                        for (var j = sparks.length - 1; j >= 0; j--) {
+                            var p = sparks[j];
+                            p.x += p.vx;
+                            p.y += p.vy;
+                            p.vy += 0.015;
+                            p.life -= 0.014;
+                            if (p.life <= 0) {
+                                sparks.splice(j, 1);
+                                continue;
+                            }
+                            ctx.globalAlpha = Math.max(0, p.life);
+                            ctx.fillStyle = p.color;
+                            ctx.beginPath();
+                            ctx.arc(p.x, p.y, 1.5, 0, 6.283);
+                            ctx.fill();
+                        }
+                        ctx.globalAlpha = 1;
+                        window.requestAnimationFrame(loop);
+                    }
+
+                    window.requestAnimationFrame(loop);
+                } catch (e) {
+                    // Canvas decorativo isolado
+                }
+            }
+
+            function init() {
+                loadStorage();
+                syncUI();
+                startCountdown();
+                initFireworks("canvas-hero");
+                initFireworks("canvas-closing");
+            }
+
+            if (document.readyState === "loading") {
+                document.addEventListener("DOMContentLoaded", init);
+            } else {
+                init();
+            }
+
+            return {
+                openDrawer: openDrawer,
+                closeDrawer: closeDrawer,
+                scrollToTop: scrollToTop,
+                toggleAccordion: toggleAccordion,
+                jumpToSection: jumpToSection,
+                copyAddress: copyAddress,
+                onQuantityChange: onQuantityChange,
+                choosePaymentMethod: choosePaymentMethod,
+                copyPixCode: copyPixCode,
+                copyPixKeyOnly: copyPixKeyOnly,
+                sendPixReceiptWhatsapp: sendPixReceiptWhatsapp,
+                redirectToMercadoPago: redirectToMercadoPago,
+                submitRsvp: submitRsvp,
+                copyRsvpMessage: copyRsvpMessage,
+                shareInvite: shareInvite,
+                openSettingsModal: openSettingsModal,
+                closeSettingsModal: closeSettingsModal,
+                appendPinDigit: appendPinDigit,
+                clearPinInput: clearPinInput,
+                backspacePinDigit: backspacePinDigit,
+                refreshSettingsMpLabels: refreshSettingsMpLabels,
+                unlockSettings: unlockSettings,
+                saveSettings: saveSettings,
+                resetSettings: resetSettings
+            };
+        })();
+    </script>
+</body>
+</html>
