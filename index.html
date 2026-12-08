@@ -666,6 +666,17 @@
                         Dividimos os custos da comida e da Coca-Cola entre todos os convidados. É simples:
                     </p>
 
+                    <!-- COMO PAGAR — GUIA EM 3 PASSOS -->
+                    <div class="rounded-2xl bg-[#091022] border border-[#d8b55b]/60 p-4 space-y-2.5">
+                        <p class="font-bold text-white text-[15px]">👉 Como pagar em 3 passos</p>
+                        <div class="space-y-2 text-[13px] text-slate-200 leading-relaxed">
+                            <p><strong class="text-[#f5e2a6]">1.</strong> Escolha abaixo <strong class="text-white">quantas pessoas</strong> vão pagar.</p>
+                            <p><strong class="text-[#f5e2a6]">2.</strong> Escolha <strong class="text-white">Pix</strong> ou <strong class="text-white">Cartão</strong>.</p>
+                            <p><strong class="text-[#f5e2a6]">3.</strong> Clique no <strong class="text-white">botão dourado</strong> que aparece embaixo para pagar. No cartão, vai abrir a página do Mercado Pago.</p>
+                        </div>
+                        <p class="text-xs text-slate-300 leading-relaxed">Se o link abrir dentro do WhatsApp, toque nos 3 pontinhos e em “Abrir no Chrome” para pagar com mais facilidade.</p>
+                    </div>
+
                     <!-- Aviso de Prazo -->
                     <div class="p-3.5 rounded-xl text-[13px] leading-relaxed text-slate-100"
                          style="background: var(--amber-bg); border: 1px solid var(--amber-border);">
@@ -837,9 +848,13 @@
                             ⚠️ <strong class="text-white">Acréscimo explícito:</strong> no cartão, os juros do parcelamento são <strong class="text-white">por conta de quem paga</strong>. O total final no checkout fica maior que o valor do rateio — o anfitrião recebe o valor líquido do rateio. O Pix à vista continua <strong class="text-white">sem acréscimo</strong>.
                         </div>
 
+                        <div class="p-3.5 rounded-xl bg-[#080d1a] border border-[#d8b55b]/50 text-xs sm:text-[13px] text-slate-200 leading-relaxed">
+                            <strong class="text-white">Depois de clicar no botão dourado abaixo:</strong> vai abrir a página do Mercado Pago. Lá, escolha a forma de pagamento (Pix, cartão ou boleto), confira o valor do seu grupo e confirme no final da página. É lá, no Mercado Pago, que o pagamento é concluído.
+                        </div>
+
                         <button type="button" onclick="App.redirectToMercadoPago()"
                                 class="btn-gold w-full py-4 px-5 rounded-xl text-[15px] tabular-nums">
-                            <span id="ui-mp-btn-label">Pagar R$ 60,00 no cartão →</span>
+                            <span id="ui-mp-btn-label">👉 Pagar R$ 60,00 no Mercado Pago →</span>
                         </button>
 
                         <p class="text-xs text-slate-400 leading-relaxed">
@@ -1511,7 +1526,7 @@
                     var cta = document.getElementById("ui-mp-btn-label");
                     if (lbl) lbl.textContent = groupLabel;
                     if (tot) tot.textContent = totalStr;
-                    if (cta) cta.textContent = "Pagar " + totalStr + " no cartão →";
+                    if (cta) cta.textContent = "👉 Pagar " + totalStr + " no Mercado Pago →";
                 } else {
                     if (pixPanel) pixPanel.classList.add("hidden");
                     if (cardPanel) cardPanel.classList.add("hidden");
@@ -1598,6 +1613,11 @@
                 }
                 selectedMethod = method === "pix" || method === "card" ? method : null;
                 renderPaymentFlow();
+                // Rola até o painel de pagamento, para o botão não ficar escondido embaixo
+                setTimeout(function () {
+                    var panel = document.getElementById(selectedMethod === "pix" ? "ui-pix-panel" : "ui-card-panel");
+                    if (panel) panel.scrollIntoView({ behavior: "smooth", block: "start" });
+                }, 80);
             }
 
             function copyPixCode() {
