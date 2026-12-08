@@ -1,0 +1,20 @@
+{
+  "adminPin": "2027",
+  "unitPrice": 60,
+  "deadlineFull": "26/12/2026",
+  "whatsapp": "5511999999999",
+  "pixKey": "97209ae8-bd73-4f4f-bef1-ac1d1235f2e4",
+  "pixReceiver": "RICARDO B SAMPAIO",
+  "pixCity": "SAO PAULO",
+  "address": "Travessa Hilárion Quintana, 161 — SP",
+  "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Travessa+Hilarion+Quintana+161+Sao+Paulo",
+  "avatarUrl": "watermarked_img_153762303891192439.jpg",
+  "mpLinks": {
+    "1": "https://mpago.li/32pdxFX",
+    "2": "https://mpago.li/1gBBc74",
+    "3": "https://mpago.li/2YZoxkb",
+    "4": "https://mpago.li/15rJz3P",
+    "5": "https://mpago.li/2xHtzgv",
+    "6": "https://mpago.li/2xEndw9"
+  }
+}
