@@ -610,9 +610,10 @@
                         <p class="font-semibold text-[#f5e2a6] text-xs sm:text-sm">🥗 Acompanhamentos</p>
                         <p class="text-xs text-slate-300 leading-relaxed">Arroz branco soltinho, farofa temperada, vinagrete fresquinho, maionese e salada.</p>
                     </div>
-                    <div class="p-3.5 rounded-xl bg-[#091022] border border-white/10 space-y-1">
-                        <p class="font-semibold text-[#f5e2a6] text-xs sm:text-sm">🍨 Sobremesa</p>
-                        <p class="text-xs text-slate-300 leading-relaxed">Sobremesa especial de Ano Novo para celebrar a chegada de 2027.</p>
+                    <div class="p-3.5 rounded-xl space-y-1" style="background: var(--amber-bg); border: 1px solid var(--amber-border);">
+                        <p class="font-semibold text-[#f5e2a6] text-xs sm:text-sm">🍨 Sobremesa — um doce de cada família</p>
+                        <p class="text-xs text-slate-200 leading-relaxed">Cada família traz uma sobremesa para compartilhar na virada. A mesa de doces da festa é feita por todos nós, com o doce favorito de cada casa.</p>
+                        <p class="text-xs text-slate-200 leading-relaxed">Conta pra gente no WhatsApp qual você vai trazer, pra não repetir. 💛</p>
                     </div>
                 </div>
             </article>
@@ -666,24 +667,25 @@
                         Dividimos os custos da comida e da Coca-Cola entre todos os convidados. É simples:
                     </p>
 
-                    <!-- COMO PAGAR — GUIA EM 3 PASSOS -->
-                    <div class="rounded-2xl bg-[#091022] border border-[#d8b55b]/60 p-4 space-y-2.5">
-                        <p class="font-bold text-white text-[15px]">👉 Como pagar em 3 passos</p>
-                        <div class="space-y-2 text-[13px] text-slate-200 leading-relaxed">
-                            <p><strong class="text-[#f5e2a6]">1.</strong> Escolha abaixo <strong class="text-white">quantas pessoas</strong> vão pagar.</p>
-                            <p><strong class="text-[#f5e2a6]">2.</strong> Escolha <strong class="text-white">Pix</strong> ou <strong class="text-white">Cartão</strong>.</p>
-                            <p><strong class="text-[#f5e2a6]">3.</strong> Clique no <strong class="text-white">botão dourado</strong> que aparece embaixo para pagar. No cartão, vai abrir a página do Mercado Pago.</p>
+                    <!-- COMO PAGAR — GUIA EM 3 PASSOS (EXPANSÍVEL, FECHADO POR PADRÃO) -->
+                    <div class="rounded-2xl bg-[#091022] border border-[#d8b55b]/60 overflow-hidden">
+                        <button type="button" onclick="document.getElementById('how-to-pay-body').classList.toggle('hidden'); document.getElementById('how-to-pay-chevron').textContent = document.getElementById('how-to-pay-body').classList.contains('hidden') ? '▼' : '▲';" class="w-full flex items-center justify-between gap-2 p-3.5 text-left cursor-pointer bg-transparent border-0 text-white">
+                            <span class="font-bold text-[14px]">❓ Precisa de ajuda? Veja como pagar</span>
+                            <span id="how-to-pay-chevron" class="text-[#e8c973] text-[11px] shrink-0">▼</span>
+                        </button>
+                        <div id="how-to-pay-body" class="hidden px-4 pb-4 space-y-2.5">
+                            <p class="font-bold text-white text-[14px]">👉 Como pagar em 3 passos</p>
+                            <div class="space-y-2 text-[13px] text-slate-200 leading-relaxed">
+                                <p><strong class="text-[#f5e2a6]">1.</strong> Escolha abaixo <strong class="text-white">quantas pessoas</strong> vão pagar.</p>
+                                <p><strong class="text-[#f5e2a6]">2.</strong> Escolha <strong class="text-white">Pix</strong> ou <strong class="text-white">Cartão</strong>.</p>
+                                <p><strong class="text-[#f5e2a6]">3.</strong> Clique no <strong class="text-white">botão dourado</strong> que aparece embaixo para pagar. No cartão, vai abrir a página do Mercado Pago.</p>
+                            </div>
+                            <p class="text-xs text-slate-300 leading-relaxed">Se o link abrir dentro do WhatsApp, toque nos 3 pontinhos e em “Abrir no Chrome” para pagar com mais facilidade.</p>
                         </div>
-                        <p class="text-xs text-slate-300 leading-relaxed">Se o link abrir dentro do WhatsApp, toque nos 3 pontinhos e em “Abrir no Chrome” para pagar com mais facilidade.</p>
                     </div>
 
-                    <!-- Aviso de Prazo -->
-                    <div class="p-3.5 rounded-xl text-[13px] leading-relaxed text-slate-100"
-                         style="background: var(--amber-bg); border: 1px solid var(--amber-border);">
-                        <span>⏰ </span>
-                        <strong class="text-white tabular-nums">Prazo de pagamento: até sábado, <span data-bind="deadline-full">26/12/2026</span>.</strong>
-                        Pague o rateio até essa data — no Pix à vista sem acréscimo ou parcelado no cartão pelo Mercado Pago (com acréscimo).
-                    </div>
+                    <!-- Prazo (linha compacta) -->
+                    <p class="text-xs text-slate-300 leading-relaxed tabular-nums">⏰ <strong class="text-white">Prazo: até sábado, <span data-bind="deadline-full">26/12/2026</span>.</strong> Pix à vista sem acréscimo ou cartão parcelado com acréscimo.</p>
 
                     <!-- Card Resumo do Valor Unitário -->
                     <div class="rounded-2xl overflow-hidden border border-[#243663] shadow-lg tabular-nums">
